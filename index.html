@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlueBeadTv | Resmi Yayın & İçerik Merkezi</title>
+    <title>BlueBeadTv | Resmi Web Sitesi</title>
     <style>
         :root {
             --bg: #080b10;
@@ -20,14 +20,57 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px; }
         .wrap { max-width: 800px; margin: 0 auto; }
+        
+        /* Üst Alan ve Yuvarlak Logo */
         header { text-align: center; padding: 40px 28px; background: var(--card); border-radius: 18px; border: 1px solid var(--border); margin-bottom: 24px; }
-        .logo-img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 16px; background: #000; }
+        .avatar-ring {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            padding: 4px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899, #38bdf8, #eab308);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
+        }
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+        .avatar-fallback {
+            position: absolute;
+            z-index: 1;
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
         .badge { display: inline-block; background: rgba(56,189,248,0.12); color: var(--accent); font-size: 0.78rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.6px; }
         h1 { font-size: 2.2rem; margin-bottom: 6px; }
         .slogan { color: var(--accent); font-weight: 600; font-size: 1.05rem; margin-bottom: 18px; }
         .bio { color: var(--muted); font-size: 0.96rem; text-align: left; max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        
         section { background: var(--card); padding: 26px; border-radius: 18px; border: 1px solid var(--border); margin-bottom: 24px; }
         h2 { font-size: 1.18rem; margin-bottom: 16px; border-left: 4px solid var(--accent); padding-left: 12px; }
+        
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
         .btn { display: block; text-align: center; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-weight: 700; color: var(--text); background: var(--card-alt); border: 1px solid var(--border); transition: 0.2s; }
@@ -35,9 +78,11 @@
         .btn.tw:hover { border-color: var(--twitch); color: #fff; background: rgba(145,70,255,0.18); }
         .btn.kk:hover { border-color: var(--kick); color: #fff; background: rgba(83,252,24,0.14); }
         .btn.yt:hover { border-color: var(--yt); color: #fff; background: rgba(255,0,0,0.18); }
+        
         .box { background: var(--card-alt); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
         .box h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
         .box p { color: var(--muted); font-size: 0.9rem; }
+        
         .curator { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: var(--card-alt); padding: 18px; border-radius: 12px; border: 1px solid var(--border); }
         .cta { display: inline-block; padding: 11px 22px; background: var(--accent); color: #080b10; font-weight: 700; text-decoration: none; border-radius: 10px; }
         .contact { text-align: center; }
@@ -47,12 +92,19 @@
 <body>
 <div class="wrap">
     <header>
-        <img src="logo.png" alt="BlueBeadTv Logo" class="logo-img" onerror="this.style.display='none'">
-        <div><span class="badge">Canlı Yayın & Oyun İçerik Üreticisi</span></div>
+        <!-- Yuvarlak Logo Alanı -->
+        <div class="avatar-ring">
+            <div class="avatar-inner">
+                <img src="logo.png" alt="BlueBeadTv Logo" onerror="this.style.display='none'">
+                <span class="avatar-fallback">BBTV</span>
+            </div>
+        </div>
+
+        <div><span class="badge">Canlı Youtube, Twitch ve Kick Yayınları</span></div>
         <h1>BlueBeadTv</h1>
-        <p class="slogan">Hayatta Kalma, Simülasyon ve Ekip Mücadelesi</p>
+        <p class="slogan">Hayatta Kalma, RPG, Simülasyon ve Ekip Mücadelesi</p>
         <div class="bio">
-            <p>Merhaba, ben Berk (BlueBeadTv). Uzun yıllardır dijital oyun dünyasında düzenli olarak canlı yayınlar ve video içerikleri üretiyorum. Yayınlarımda ağırlıklı olarak hayatta kalma (survival) mücadelelerine, detaylı simülasyon ve çiftçilik/yönetim yapımlarına ve bir ekiple sıfırdan köy veya üs kurup birlikte hayatta kalmaya dayalı oyunlara odaklanıyorum.</p>
+            <p>Merhaba. 12 yıldır dijital oyun dünyasında düzenli olarak canlı yayınlar ve video içerikleri üretiyorum. Yayınlarımda ağırlıklı olarak hayatta kalma (survival) mücadelelerine, detaylı simülasyon ve çiftçilik/yönetim yapımlarına ve bir ekiple sıfırdan köy veya üs kurup birlikte hayatta kalmaya dayalı oyunlara odaklanıyorum.</p>
             <p>Her akşam Twitch ve Kick platformlarında gerçekleştirdiğim eş zamanlı yayınlarda samimi bir topluluk atmosferi sunarken; YouTube kanalımda ise düzenli bir yayın takvimiyle seri oynanış videoları, oyun rehberleri ve incelemeler paylaşıyorum. Ayrıca Steam Küratör sayfam üzerinden yeni çıkan yapımları ve erken erişim oyunlarını değerlendirerek oyunculara yol göstermeyi hedefliyorum.</p>
         </div>
     </header>
@@ -60,16 +112,16 @@
     <section>
         <h2>Canlı Yayın & Video Platformları</h2>
         <div class="grid-3">
-            <a href="https://twitch.tv" target="_blank" class="btn tw">Twitch</a>
-            <a href="https://kick.com" target="_blank" class="btn kk">Kick</a>
-            <a href="https://youtube.com" target="_blank" class="btn yt">YouTube</a>
+            <a href="https://www.twitch.tv/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn tw">Twitch</a>
+            <a href="https://kick.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn kk">Kick</a>
+            <a href="https://www.youtube.com/@bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn yt">YouTube</a>
         </div>
         <h2 style="margin-top: 24px;">Topluluk, Sosyal Medya & Destek</h2>
         <div class="grid-2">
-            <a href="https://instagram.com" target="_blank" class="btn">Instagram</a>
-            <a href="https://steamcommunity.com" target="_blank" class="btn">Steam Topluluğu</a>
-            <a href="https://kreosus.com" target="_blank" class="btn">Kreosus Destek</a>
-            <a href="https://bynogame.com" target="_blank" class="btn">ByNoGame Donate</a>
+            <a href="https://www.instagram.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">Instagram</a>
+            <a href="https://steamcommunity.com/groups/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">Steam Topluluğu</a>
+            <a href="https://kreosus.com/bluebeadtv/about" target="_blank" rel="noopener noreferrer" class="btn">Kreosus Destek</a>
+            <a href="https://donate.bynogame.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">ByNoGame Donate</a>
         </div>
     </section>
 
@@ -99,7 +151,7 @@
         <h2>Steam Küratör & Oyun İncelemeleri</h2>
         <div class="curator">
             <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px;">Güncel oyun haberleri, erken erişim deneyimleri ve detaylı oyun tavsiyelerimi resmi Steam Küratör sayfamdan takip edebilirsiniz.</p>
-            <a href="https://steampowered.com" target="_blank" class="cta">Küratör Sayfası</a>
+            <a href="https://steampowered.com" target="_blank" rel="noopener noreferrer" class="cta">Küratör Sayfası</a>
         </div>
     </section>
 
@@ -109,7 +161,7 @@
         <a href="mailto:info@berksimsek.net" class="cta">info@berksimsek.net</a>
     </section>
 
-    <footer>© 2026 BlueBeadTv — Berk Şimşek. Tüm Hakları Saklıdır.</footer>
+    <footer>© 2026 BlueBeadTv. Tüm Hakları Saklıdır.</footer>
 </div>
 </body>
 </html>
