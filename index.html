@@ -105,6 +105,40 @@
         .box { background: var(--card-alt); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
         .box h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
         .box p { color: var(--muted); font-size: 0.9rem; }
+
+        /* 3x3 Oyun Vitrini */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        @media (max-width: 650px) {
+            .games-grid { grid-template-columns: 1fr; }
+        }
+        .game-card {
+            background: var(--card-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+        }
+        .game-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+        .game-card img {
+            width: 100%;
+            aspect-ratio: 460 / 215;
+            object-fit: cover;
+            display: block;
+            background: #0d121c;
+        }
+        .game-info { padding: 12px; }
+        .game-info h3 { color: var(--accent); font-size: 0.96rem; margin-bottom: 4px; }
+        .game-info p { color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
         
         .curator { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: var(--card-alt); padding: 18px; border-radius: 12px; border: 1px solid var(--border); }
         .cta { display: inline-block; padding: 11px 22px; background: var(--accent); color: #080b10; font-weight: 700; text-decoration: none; border-radius: 10px; }
@@ -158,31 +192,85 @@
             <a href="https://www.instagram.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">Instagram</a>
             <a href="https://steamcommunity.com/groups/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">Steam Topluluğu</a>
             <a href="https://kreosus.com/bluebeadtv/about" target="_blank" rel="noopener noreferrer" class="btn">Kreosus Destek</a>
-            <a href="https://donate.bynogame.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">ByNoGame Donate</a>
+            <a href="https://donate.bynogame.com/bluebeadtv" target="_blank" rel="noopener noreferrer" class="btn">Maddi Destek</a>
         </div>
     </section>
 
-    <section>
-        <h2>Yayın Konsepti & Oyun Odakları</h2>
-        <div class="grid-2">
-            <div class="box">
-                <h3>Hayatta Kalma & Üs Kurma</h3>
-                <p>Sıfırdan kaynak toplama, ekipçe köy/üs inşa etme ve zorlu koşullarda hayatta kalma serileri.</p>
+        <h2>Öne Çıkan Oyunlar & Yayın Serileri</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Rust">
+                <div class="game-info">
+                    <h3>Rust</h3>
+                    <p>Sıfırdan üs kurma, baskınlar, ekip mücadelesi ve etkinlik rehberleri.</p>
+                </div>
             </div>
-            <div class="box">
-                <h3>Simülasyon & Yönetim</h3>
-                <p>Çiftçilik, işletme yönetimi ve detaylı mekaniklere sahip simülasyon yapımları.</p>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="The Planet Crafter">
+                <div class="game-info">
+                    <h3>The Planet Crafter</h3>
+                    <p>Çorak gezegenleri yaşanabilir hale getirme ve uzun soluklu keşif serisi.</p>
+                </div>
             </div>
-            <div class="box">
-                <h3>Hikaye & Açık Dünya</h3>
-                <p>Derin atmosferli RPG maceraları ve uzun soluklu keşif odaklı seriler.</p>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Dead by Daylight">
+                <div class="game-info">
+                    <h3>Dead by Daylight</h3>
+                    <p>Gece yayınlarının vazgeçilmezi olan gerilim ve hayatta kalma karşılaşmaları.</p>
+                </div>
             </div>
-            <div class="box">
-                <h3>Çok Oyunculu & Korku</h3>
-                <p>Toplulukla birlikte oynanan eşli (co-op) maceralar ve gerilim dolu akşam yayınları.</p>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Kingdom Come: Deliverance II">
+                <div class="game-info">
+                    <h3>Kingdom Come: Deliverance II</h3>
+                    <p>15. yüzyıl atmosferinde derin hikayeli orta çağ RPG macerası.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Grand Theft Auto V">
+                <div class="game-info">
+                    <h3>Grand Theft Auto V</h3>
+                    <p>Ekip görevleri, yarışlar ve toplulukla birlikte eğlenceli açık dünya yayınları.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Euro Truck Simulator 2">
+                <div class="game-info">
+                    <h3>Euro Truck Simulator 2</h3>
+                    <p>Uzun yol seferleri, konvoylar ve bol sohbetli akşam yayınları.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Stranded: Alien Dawn">
+                <div class="game-info">
+                    <h3>Stranded: Alien Dawn</h3>
+                    <p>Yabancı bir gezegende koloni kurma, savunma ve hayatta kalma stratejisi.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Firefighting Simulator">
+                <div class="game-info">
+                    <h3>Firefighting Simulator</h3>
+                    <p>Ekip koordinasyonuyla zorlu yangın müdahaleleri ve kurtarma operasyonları.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="https://steamstatic.com" alt="Waterpark Simulator">
+                <div class="game-info">
+                    <h3>Waterpark Simulator</h3>
+                    <p>Sıfırdan su parkı inşa etme, işletme yönetimi ve simülasyon serisi.</p>
+                </div>
             </div>
         </div>
-    </section>
+
 
     <section>
         <h2>Steam Küratör & Oyun İncelemeleri</h2>
@@ -195,7 +283,7 @@
     <section class="contact">
         <h2>İletişim & İş Birliği</h2>
         <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 14px;">Sponsorluk, oyun inceleme talepleri, reklam ve marka iş birlikleri için doğrudan e-posta yoluyla ulaşabilirsiniz.</p>
-        <a href="mailto:info@berksimsek.net" class="cta">info@berksimsek.net</a>
+        <a href="mailto:info@berksimsek.net" class="cta">MAIL</a>
     </section>
 
     <footer>© 2026 BlueBeadTv. Tüm Hakları Saklıdır.</footer>
